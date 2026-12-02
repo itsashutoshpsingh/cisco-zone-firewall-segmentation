@@ -2,8 +2,8 @@
 @font-face { font-family: "Carlito"; src: url("fonts/carlito-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
-  --bg: #EEF2FB; --surface: #FFFFFF; --ink: #0F1B4D; --ink-2: #2E3D70; --ink-3: #4E5B86; --line: #C3CDE6;
-  --accent: #1E56D6; --permit: #0B7A4B; --deny: #8E2B57; --deny-2: #B23A68;
+  --bg: #FAF6EC; --surface: #FFFFFF; --ink: #10241F; --ink-2: #2D4842; --ink-3: #4C6660; --line: #D9CFB8;
+  --accent: #1A6B43; --permit: #1A6B43; --deny: #8A2E4F; --deny-2: #B4235A;
   --tint: #F5F7FD; --permit-bg: #E6F3EC; --deny-bg: #F7E9EF;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --radius: 10px;
@@ -194,3 +194,7 @@ table.plain th[scope="row"] { color: var(--ink-2); white-space: nowrap; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* a soft vertical gradient behind everything */
+html { background: linear-gradient(180deg, #FAF6EC 0%, #EFE8D6 100%) fixed; }
+body { background: transparent; }
