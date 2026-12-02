@@ -2,7 +2,27 @@
 
 A 7 subnet office network held apart by a 12 line core ACL and a two zone firewall; the policy engine replays the report's 5 verification tests as 17 checks and reproduces 16, and the one miss is a conflict inside the report itself.
 
-**Live page:** https://itsashutoshpsingh.github.io/cisco-zone-firewall-segmentation/
+**Live page:** https://itsashutoshpsingh.github.io/portfolio/live/cisco-zone-firewall-segmentation/
+
+![Animated walkthrough of the live page](media/demo.webp)
+
+## How it works
+
+```mermaid
+flowchart LR
+  H["Department hosts<br/>7 subnets, one AP each"] --> DR["Department routers"]
+  DR --> SW["DIST-SW (3560)"]
+  SW --> FW{"R-CORE-FW<br/>ACL DEPT_CONTROL + ZBF"}
+  FW -->|permit| SRV["Server room<br/>DHCP, web, email"]
+  FW -->|permit| CONF["Conference /29<br/>reachable by all"]
+  FW -->|deny| X["Dropped, rule shown"]
+  FW -->|"ZBF inside to outside"| ISP["ISP 8.10.1.0/24"]
+```
+
+## Screenshots
+
+<p><img src="media/desktop.png" alt="Desktop view" width="70%"> <img src="media/phone.png" alt="Phone view" width="24%"></p>
+
 
 This is an interactive explorer for a network I designed and documented. The network was built in Cisco Packet Tracer for a fictional company, DesX Zolutions. The page has:
 
