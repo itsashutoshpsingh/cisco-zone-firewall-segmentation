@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Segmentation with a Cisco Zone-Based Firewall</title>
+<meta name="description" content="Follow a packet through a subnet-segmented office network: an interactive map, a policy simulator that evaluates the real ACL and zone-based firewall rules, and a 2026 hardening review with sources.">
+<meta name="author" content="Ashutosh Pal Singh">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231E56D6'/%3E%3Cpath d='M6 10h20M6 16h20M6 22h20M12 10v6M20 16v6' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/carlito-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#main" aria-label="Network Segmentation with a Cisco Zone-Based Firewall, back to top"><span class="brand-mark" aria-hidden="true"></span>Cisco firewall segmentation</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#explorer">Simulator</a></li>
+        <li><a href="#verify">Verification</a></li>
+        <li><a href="#addressing">Addressing</a></li>
+        <li><a href="#rules">Rules</a></li>
+        <li><a href="#update">2026 update</a></li>
+        <li><a href="#limits">Limits</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="intro wrap" aria-labelledby="title">
+    <p class="eyebrow">Cisco Packet Tracer · DesX Zolutions</p>
+    <h1 id="title">Follow a packet through the core firewall</h1>
+    <p class="lede">An office network split into subnets, with no VLANs. One core router, R-CORE-FW, decides what crosses between departments with an extended ACL, and what leaves for the internet with a zone-based firewall. Pick a source, a destination and a service. The engine runs the rules from the report and shows the line that decided.</p>
+    <dl class="stats" id="stats">
+      <div><dt>Subnets</dt><dd data-stat="subnets">7</dd></div>
+      <div><dt>Core ACL lines</dt><dd data-stat="acl">12</dd></div>
+      <div><dt>Firewall zones</dt><dd>2</dd></div>
+      <div><dt>Report tests marked passed</dt><dd>5 of 5</dd></div>
+      <div><dt>Checks reproduced here</dt><dd data-stat="repro">16 of 17</dd></div>
+    </dl>
+  </section>
+
+  <section id="explorer" class="wrap" aria-labelledby="explorer-h">
+    <h2 id="explorer-h">Topology and policy simulator</h2>
+    <div class="explorer">
+      <figure class="panel map-panel">
+        <figcaption class="panel-head">
+          <span>Network as designed in the report</span>
+          <span class="legend" aria-hidden="true"><i class="lg-permit"></i>Permit <i class="lg-deny"></i>Deny <i class="lg-wifi"></i>Wi-Fi</span>
+        </figcaption>
+        <div id="map" class="map" role="group" aria-label="Topology map. Zones, the core firewall and the ISP can be focused with the Tab key to show their addressing."></div>
+        <div id="info" class="info" aria-live="polite">
+          <p class="muted">Hover or focus a zone, the firewall or the ISP to see its subnet, gateway, DHCP pool and role.</p>
+        </div>
+      </figure>
+
+      <div class="panel sim-panel">
+        <form id="sim" class="sim" novalidate>
+          <div class="field">
+            <label for="src">Source</label>
+            <select id="src" name="src"></select>
+          </div>
+          <div class="field">
+            <label for="dst">Destination</label>
+            <select id="dst" name="dst"></select>
+          </div>
+          <div class="field">
+            <label for="svc">Service</label>
+            <select id="svc" name="svc"></select>
+          </div>
+          <fieldset class="field">
+            <legend>Rules</legend>
+            <label class="radio"><input type="radio" name="ruleset" value="device" checked> ACL as shown on the device</label>
+            <label class="radio"><input type="radio" name="ruleset" value="plan"> ACL as written in the plan</label>
+          </fieldset>
+          <fieldset class="field">
+            <legend>Model</legend>
+            <label class="radio"><input type="radio" name="model" value="first" checked> First packet decides</label>
+            <label class="radio"><input type="radio" name="model" value="round"> Stateless round trip (reply checked too)</label>
+          </fieldset>
+          <button type="submit" class="btn">Send packet</button>
+        </form>
+        <div id="result" class="result" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="verify" class="wrap" aria-labelledby="verify-h">
+    <h2 id="verify-h">Verification replay</h2>
+    <p>Section 3.5 of the report lists five tests, run with ping and application access, and marks all five as passed. Here each test becomes one check per source and destination pair: 17 checks. Replay them against the rules and compare.</p>
+    <div class="panel verify-bar">
+      <fieldset class="inline">
+        <legend>Replay with</legend>
+        <label class="radio"><input type="radio" name="vmode" value="device-first" checked> Device ACL, first packet</label>
+        <label class="radio"><input type="radio" name="vmode" value="device-round"> Device ACL, stateless round trip</label>
+        <label class="radio"><input type="radio" name="vmode" value="plan-first"> Planning listing, first packet</label>
+      </fieldset>
+      <button type="button" class="btn" id="replay">Replay on the map</button>
+      <p id="vsum" class="vsum" aria-live="polite"></p>
+    </div>
+    <div class="table-wrap">
+      <table id="vtable">
+        <caption class="sr-only">Report verification tests and engine results</caption>
+        <thead><tr><th scope="col">Report test</th><th scope="col">Check</th><th scope="col">Report</th><th scope="col">Engine</th><th scope="col">Deciding rule</th><th scope="col">Match</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <h3>What the replay shows</h3>
+      <p><strong>First packet, device ACL: 16 of 17.</strong> The one miss is Finance → PM. ACL line 70 permits it, and the plan's own comment says "Finance ↔ PM". The report's policy table and its test table both say Finance → PM is blocked. The report contradicts itself here; the engine cannot make both true.</p>
+      <p><strong>Stateless round trip: 4 of 17.</strong> All department traffic enters R-CORE-FW on g0/0/1, and an ACL keeps no state. If the reply were checked too, line 120 would drop most answers: from the servers, from Conference, and from the departments IT pings. The reported results only fit a model where the opening packet is checked. In the lab, replies were probably not passing this ACL at all (see <a href="#limits">Limits</a>).</p>
+      <p><strong>Planning listing: 12 of 17.</strong> The plan permits Conference → any. The device permits any → Conference. Only the device version lets departments reach Conference.</p>
+    </div>
+  </section>
+
+  <section id="addressing" class="wrap" aria-labelledby="addr-h">
+    <h2 id="addr-h">Addressing plan</h2>
+    <p>192.168.10.0/24 split into fixed blocks sized to headcount, plus the ISP link 8.10.1.0/24. One central DHCP server holds a pool for every subnet.</p>
+    <div class="search">
+      <label for="addr-q">Search the addressing plan</label>
+      <input id="addr-q" type="search" autocomplete="off" placeholder="e.g. 192.168.10.160, Finance, R-HR">
+      <span class="count" id="addr-count" aria-live="polite"></span>
+    </div>
+    <div class="table-wrap">
+      <table id="atable">
+        <caption class="sr-only">Addressing plan</caption>
+        <thead><tr><th scope="col">Zone</th><th scope="col">Subnet</th><th scope="col">Usable</th><th scope="col">Gateway</th><th scope="col">DHCP pool</th><th scope="col">DNS</th><th scope="col">SSID</th><th scope="col">Role</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <h3>Plan checks</h3>
+    <p>The engine checks the printed plan for overlaps, gateways and pool sizes. Small slips it finds:</p>
+    <ul id="audit" class="audit"></ul>
+  </section>
+
+  <section id="rules" class="wrap" aria-labelledby="rules-h">
+    <h2 id="rules-h">Rules on R-CORE-FW</h2>
+    <p>DEPT_CONTROL is an extended ACL applied inbound on g0/0/1, the core LAN interface. First match wins. The zone-based firewall sits between INSIDE (all internal subnets) and OUTSIDE (the ISP).</p>
+    <div class="search">
+      <label for="rule-q">Search the rules</label>
+      <input id="rule-q" type="search" autocomplete="off" placeholder="e.g. 70, Finance, 192.168.10.224, ZBF">
+      <span class="count" id="rule-count" aria-live="polite"></span>
+    </div>
+    <div class="table-wrap">
+      <table id="rtable">
+        <caption class="sr-only">Firewall and ACL rules</caption>
+        <thead><tr><th scope="col">Where</th><th scope="col">Line</th><th scope="col">Rule</th><th scope="col">Meaning</th><th scope="col">Note</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="update" class="wrap" aria-labelledby="update-h">
+    <h2 id="update-h">2026 update: what should change</h2>
+    <p>The design was built for a 2025 brief. Since then, attackers have kept going after exactly the kind of box this design depends on: the router and firewall at the edge. Each lesson below says what happened, with its source, and which part of this design it changes. Sources were checked on 1 December 2026.</p>
+
+    <div class="lessons">
+      <article class="lesson">
+        <h3>1. State actors live inside routers, often with real logins</h3>
+        <p class="what"><strong>What happened.</strong> A joint advisory from CISA, FBI and partners (AA25-239A, August 2025, updated 3 September 2025) describes PRC state actors in backbone, provider edge and customer edge routers. They had "considerable success using publicly known CVEs", naming Ivanti CVE-2024-21887, PAN-OS CVE-2024-3400 and Cisco IOS XE CVE-2023-20198. Once in, they added their own IP addresses to ACLs, opened SSH on non-standard ports, built GRE and IPsec tunnels, and used SNMP to change other devices. Cisco Talos (February 2025) found that in almost all the Salt Typhoon cases it investigated, initial access came from legitimate stolen login credentials.</p>
+        <p class="change"><strong>What it changes here.</strong> The report uses one shared admin account with a one-character secret, and every other credential follows one pattern. Replace this with per-person TACACS+ accounts, command accounting, SSH keys, a VTY access-class limited to IT, and <code>transport output none</code>. Treat DEPT_CONTROL as something an attacker will edit: keep an approved copy, diff the running config against it, and end the list with <code>deny ip any any log</code>.</p>
+        <p class="src">Sources: <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a">CISA AA25-239A</a> · <a href="https://blog.talosintelligence.com/salt-typhoon-analysis/">Cisco Talos, Salt Typhoon analysis</a></p>
+      </article>
+
+      <article class="lesson">
+        <h3>2. An old switch feature is still a way in</h3>
+        <p class="what"><strong>What happened.</strong> On 20 August 2025, Cisco Talos reported that Static Tundra, a Russian state-backed group, exploits CVE-2018-0171 in Cisco IOS Smart Install on unpatched and end-of-life devices to steal configurations and keep access. The FBI warned the same month (alert I-082025-PSA) that FSB actors were using SNMP and this flaw against networking devices. Talos advises patching or disabling Smart Install with <code>no vstack</code>, and planning for devices too old to patch.</p>
+        <p class="change"><strong>What it changes here.</strong> The design has a 3560 distribution switch and a 2960 access switch in every zone, all Cisco IOS. Disable Smart Install, use SNMPv3 only (or none), keep images on a supported release and track end-of-life dates. Packet Tracer does not model Smart Install, so the lab cannot show this risk.</p>
+        <p class="src">Sources: <a href="https://blog.talosintelligence.com/static-tundra/">Cisco Talos, Static Tundra</a> · <a href="https://www.fbi.gov/investigate/cyber/alerts/2025/russian-government-cyber-actors-targeting-networking-devices-critical-infrastructure">FBI I-082025-PSA</a></p>
+      </article>
+
+      <article class="lesson">
+        <h3>3. Firewall and VPN appliances were hit by zero-days, again and again</h3>
+        <p class="what"><strong>What happened.</strong> January 2024: CISA Emergency Directive 24-01 on Ivanti Connect Secure (CVE-2023-46805 and CVE-2024-21887). A supplemental direction told US federal agencies to disconnect every instance by 2 February 2024 and factory reset them, noting that attackers had "minimized traces of their intrusion". April 2024: Palo Alto Networks disclosed CVE-2024-3400, an OS command injection in PAN-OS GlobalProtect, exploited before a fix existed. 25 September 2025: CISA Emergency Directive 25-03 on Cisco ASA and Firepower (CVE-2025-20333, CVE-2025-20362) described a widespread zero-day campaign that modified ROM "to persist through reboot and system upgrade". An April 2026 update said a reboot is not enough and required a hard power reset.</p>
+        <p class="change"><strong>What it changes here.</strong> R-CORE-FW is both the internet edge and the only place internal policy is enforced. The report's own future ideas (remote-access VPN on the core firewall, a move to an NGFW) would put an internet-facing VPN service on the box that holds all segmentation. Split the roles: an edge firewall for the internet and VPN, and a separate internal segmentation point. Never expose management or VPN web interfaces to OUTSIDE unless needed. Patch edge devices first. Keep the configuration off the box so a suspect device can be rebuilt from a known-good copy.</p>
+        <p class="src">Sources: <a href="https://www.cisa.gov/news-events/directives/ed-24-01-mitigate-ivanti-connect-secure-and-ivanti-policy-secure-vulnerabilities">CISA ED 24-01</a> · <a href="https://security.paloaltonetworks.com/CVE-2024-3400">Palo Alto Networks, CVE-2024-3400</a> · <a href="https://unit42.paloaltonetworks.com/cve-2024-3400/">Unit 42 threat brief</a> · <a href="https://www.cisa.gov/news-events/directives/ed-25-03-identify-and-mitigate-potential-compromise-cisco-devices">CISA ED 25-03</a></p>
+      </article>
+
+      <article class="lesson">
+        <h3>4. If the edge device is compromised, the logs must already be elsewhere</h3>
+        <p class="what"><strong>What happened.</strong> On 4 February 2025 the NCSC and agencies in Australia, Canada, New Zealand and the US published edge device guidance. It sets minimum standards for forensic visibility and asks manufacturers to enable secure logging by default. AA25-239A asks for logs at level informational or above, sent to a central server over an encrypted channel, AAA command accounting, and NetFlow or IPFIX collection. It also says IPv6 must get the same controls as IPv4, and that configurations should be "stored, tracked, and regularly audited".</p>
+        <p class="change"><strong>What it changes here.</strong> The report describes no logging, time source or configuration backup. Add NTP, timestamps, syslog to a SIEM, flow export from the core, and an archive of every configuration change. The design is IPv4 only; if IPv6 is ever enabled on these links, mirror DEPT_CONTROL and the ZBF policy for it. Give the backup system its own narrow account: AA25-239A notes that actors used configuration-archive credentials to reach other devices.</p>
+        <p class="src">Sources: <a href="https://www.ncsc.gov.uk/news/cyber-agencies-unveil-new-guidelines-to-secure-edge-devices-from-increasing-threat">NCSC, edge device guidelines</a> · <a href="https://www.ncsc.gov.uk/guidance/guidance-on-digital-forensics-protective-monitoring">NCSC, forensics and protective monitoring</a> · <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a">CISA AA25-239A</a></p>
+      </article>
+
+      <article class="lesson">
+        <h3>5. Zero trust: stop trusting a subnet</h3>
+        <p class="what"><strong>What happened.</strong> NIST SP 800-207, Zero Trust Architecture (August 2020), moves defences away from static network perimeters towards users, assets and resources, and treats trust as something to evaluate continually, not grant by network location.</p>
+        <p class="change"><strong>What it changes here.</strong> DEPT_CONTROL permits whole subnets for every protocol (<code>permit ip</code>), and the firewall has one INSIDE zone. So trust is by address. Move to one ZBF zone per department with stateful, service-specific rules (DNS, HTTP, HTTPS, SMTP, POP3 to the named servers). That needs each department router on its own core interface, which also removes the shared OSPF segment problem described under Limits. The report already suggests identity-based policy as its fix for manual ACL upkeep; 802.1X on wired and wireless ports is the practical start.</p>
+        <p class="src">Source: <a href="https://csrc.nist.gov/pubs/sp/800/207/final">NIST SP 800-207</a></p>
+      </article>
+
+      <article class="lesson">
+        <h3>6. Wireless: one shared passphrase per room is not enough</h3>
+        <p class="what"><strong>What happened.</strong> The Wi-Fi Alliance defines WPA3-Enterprise with an optional 192-bit mode for sensitive networks. It uses GCMP-256, allows only EAP-TLS, needs client certificates and does not allow a downgrade to weaker modes.</p>
+        <p class="change"><strong>What it changes here.</strong> Each WRT300N runs WPA2-Personal (AES) with one shared passphrase. All six follow the same visible pattern, and the report prints them. Use enterprise access points with WPA3-Enterprise and 802.1X against RADIUS, so each user or device has its own credential and can be revoked. Give visitors in the Conference room a separate guest SSID with internet access only.</p>
+        <p class="src">Sources: <a href="https://www.wi-fi.org/system/files/WPA3%20and%20Wi-Fi%20Enhanced%20Open%20Deployment%20Guide%20v1.1.pdf">Wi-Fi Alliance, WPA3 deployment guide</a> · <a href="https://www.wi-fi.org/system/files/WPA3%20Specification%20v3.5.pdf">WPA3 specification v3.5</a></p>
+      </article>
+    </div>
+
+    <h3 class="cmp-h">Original and hardened configuration, side by side</h3>
+    <p>Left: what the report describes, with secrets withheld. The report does not print every full config, so some original blocks are rebuilt from its description. Right: a hardened version. It is illustrative IOS and IOS XE syntax, not tested in Packet Tracer; angle brackets mark values to supply.</p>
+
+    <div class="cmp">
+      <h4>Management plane</h4>
+      <div class="cmp-grid">
+        <div><p class="cmp-tag">Original (report sections 7 and Task 3)</p><pre><code>aaa new-model
+username admin privilege 15 secret &lt;1 character&gt;
+username netadmin secret &lt;shared pattern&gt;
+enable secret &lt;shared pattern&gt;
+service password-encryption
+banner motd ^&lt;warning text&gt;^
+line con 0
+ password &lt;shared pattern&gt;
+line vty 0 4
+ transport input ssh</code></pre></div>
+        <div><p class="cmp-tag hard">Hardened</p><pre><code>aaa new-model
+tacacs server TACACS-1
+ address ipv4 &lt;tacacs-server&gt;
+ key &lt;from-secret-store&gt;
+aaa group server tacacs+ MGMT
+ server name TACACS-1
+aaa authentication login default group MGMT local
+aaa authorization exec default group MGMT local
+aaa authorization commands 15 default group MGMT local
+aaa accounting commands 15 default start-stop group MGMT
+! one break-glass account per device, Type 8 hash
+username breakglass privilege 15 algorithm-type sha256 secret &lt;unique&gt;
+ip ssh version 2
+! per-admin keys: ip ssh pubkey-chain
+ip access-list standard MGMT-HOSTS
+ permit 192.168.10.192 0.0.0.15
+ deny any log
+line vty 0 4
+ access-class MGMT-HOSTS in
+ transport input ssh
+ transport output none
+ exec-timeout 10 0
+no ip http server
+no ip http secure-server</code></pre></div>
+      </div>
+    </div>
+
+    <div class="cmp">
+      <h4>Segmentation</h4>
+      <div class="cmp-grid">
+        <div><p class="cmp-tag">Original (show access-lists on R-CORE-FW)</p><pre><code>ip access-list extended DEPT_CONTROL
+ 10 permit ip any 8.10.1.0 0.0.0.255
+ 20 permit ip 192.168.10.0 0.0.0.63 192.168.10.64 0.0.0.63
+ 30 permit ip 192.168.10.64 0.0.0.63 192.168.10.0 0.0.0.63
+ 40 permit ip 192.168.10.128 0.0.0.31 192.168.10.128 0.0.0.31
+ 50 permit ip 192.168.10.128 0.0.0.31 192.168.10.208 0.0.0.15
+ 60 permit ip 192.168.10.160 0.0.0.31 192.168.10.160 0.0.0.31
+ 70 permit ip 192.168.10.160 0.0.0.31 192.168.10.64 0.0.0.63
+ 80 permit ip 192.168.10.160 0.0.0.31 192.168.10.208 0.0.0.15
+ 90 permit ip 192.168.10.192 0.0.0.15 any
+ 100 permit ip any 192.168.10.208 0.0.0.15
+ 110 permit ip any 192.168.10.224 0.0.0.7
+ 120 deny ip any any
+interface GigabitEthernet0/0/1
+ ip access-group DEPT_CONTROL in
+! ZBF: one INSIDE zone, one OUTSIDE zone</code></pre></div>
+        <div><p class="cmp-tag hard">Hardened: a stateful zone per department</p><pre><code>! each department router gets its own routed
+! link to the core, so each can be its own zone
+zone security DESIGN
+zone security PM
+zone security HR
+zone security FIN
+zone security IT
+zone security SRV
+zone security CONF
+class-map type inspect match-any CM-SHARED
+ match protocol dns
+ match protocol http
+ match protocol https
+ match protocol smtp
+ match protocol pop3
+policy-map type inspect PM-TO-SRV
+ class type inspect CM-SHARED
+  inspect
+ class class-default
+  drop log
+zone-pair security FIN-SRV source FIN destination SRV
+ service-policy type inspect PM-TO-SRV
+! repeat per department; Design-PM pair per the brief;
+! no FIN-PM pair, so Finance to PM is dropped
+interface &lt;routed-link-to-R-FIN&gt;
+ zone-member security FIN</code></pre></div>
+      </div>
+    </div>
+
+    <div class="cmp">
+      <h4>Switches and logging</h4>
+      <div class="cmp-grid">
+        <div><p class="cmp-tag">Original</p><pre><code>! Not described in the report:
+! no Smart Install state, no SNMP settings,
+! no syslog, NTP, flow export or config archive.</code></pre></div>
+        <div><p class="cmp-tag hard">Hardened</p><pre><code>! every 2960 and the 3560
+no vstack
+! remove any SNMP v1/v2c communities, then:
+snmp-server group NETOPS v3 priv
+interface range &lt;unused-ports&gt;
+ shutdown
+! every router and switch
+service timestamps log datetime msec show-timezone
+ntp server &lt;ntp-server&gt;
+logging host &lt;siem-collector&gt;
+logging trap informational
+archive
+ log config
+  logging enable
+ path flash:cfg-archive
+ write-memory
+! R-CORE-FW: flows from the inside interface
+flow exporter TO-SIEM
+ destination &lt;flow-collector&gt;
+flow monitor CORE-FLOWS
+ exporter TO-SIEM
+ record netflow ipv4 original-input
+interface GigabitEthernet0/0/1
+ ip flow monitor CORE-FLOWS input</code></pre></div>
+      </div>
+    </div>
+
+    <div class="cmp">
+      <h4>Wireless</h4>
+      <div class="table-wrap">
+        <table class="plain">
+          <caption class="sr-only">Wireless settings, original and hardened</caption>
+          <thead><tr><th scope="col">Setting</th><th scope="col">Original</th><th scope="col">Hardened</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Access point</th><td>Linksys WRT300N in bridge mode, one per zone</td><td>Managed enterprise access points</td></tr>
+            <tr><th scope="row">Security</th><td>WPA2-Personal (AES)</td><td>WPA3-Enterprise, 802.1X with EAP-TLS</td></tr>
+            <tr><th scope="row">Credential</th><td>One shared passphrase per SSID, same pattern for all</td><td>Per-user or per-device certificate, revocable</td></tr>
+            <tr><th scope="row">Conference room</th><td>DESX-CONF on the Conference subnet</td><td>Staff SSID plus a guest SSID with internet access only</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="limits" class="wrap" aria-labelledby="limits-h">
+    <h2 id="limits-h">Limits and what went wrong</h2>
+    <ul class="limits">
+      <li><strong>It is a Packet Tracer lab.</strong> Packet Tracer 9.0.0, not hardware. The report itself notes that some ICMP behaviour differs under its zone-based firewall and records ping anomalies to public IPs as a lab limitation.</li>
+      <li><strong>No VLANs, by brief.</strong> Every department router meets the core on one shared segment, 192.168.10.240/28, through DIST-SW. With OSPF on that segment, department routers would normally learn each other as direct next hops, so traffic between departments could bypass R-CORE-FW and its ACL. The report says all inter-department traffic crosses the core. Its screenshot of <code>show ip route</code> on R-CORE-FW shows only connected routes, and <code>show ip ospf neighbor</code> there lists only the ISP router. The simulator follows the stated design.</li>
+      <li><strong>Two ACL versions.</strong> The planning listing and the device output differ: the device adds line 10 (any → 8.10.1.0/24) and replaces Conference → any with any → Conference. The simulator defaults to the device output and lets you switch.</li>
+      <li><strong>One reported result conflicts with the ACL.</strong> Finance → PM is permitted by line 70 but reported as blocked (16 of 17 checks reproduced).</li>
+      <li><strong>Return traffic.</strong> A stateless ACL on one interface should drop most replies (4 of 17 under that model). The reported results only fit a first-packet model, which is the default here.</li>
+      <li><strong>Small addressing slips.</strong> Three DHCP pools run one address into the broadcast address, the server pool starts on SRV-WEB's address, and the Conference pool's DNS is printed as 192.168.10.21. The ISP link is described as both 8.10.1.0/24 and an 8.10.1.8/30, and the core is said to have two static defaults while the routing table shows one. Interior routing also shows an OSPF adjacency with the ISP router, which the design says should be static only.</li>
+      <li><strong>What the simulator does not model.</strong> OSPF, ARP, NAT translations, DHCP relay (the report does not describe <code>ip helper-address</code>), wireless association, whether a server listens on a port, ACL counters, and Packet Tracer quirks. Sources are evaluated per subnet: every rule is aligned to subnet boundaries, so any host in a subnet gets the same answer.</li>
+      <li><strong>Credentials.</strong> The report prints lab passphrases and passwords. This project does not repeat them.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>Network Segmentation with a Cisco Zone-Based Firewall · by Ashutosh Pal Singh · MIT licence · Carlito font under the SIL Open Font Licence.</p>
+    <p>Original design data comes from the design report. 2026 sources were checked on 1 December 2026. <a href="https://github.com/itsashutoshpsingh/cisco-zone-firewall-segmentation">Source code</a></p>
+  </div>
+</footer>
+<script src="assets/policy.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

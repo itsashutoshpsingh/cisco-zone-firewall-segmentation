@@ -1,0 +1,43 @@
+{
+  "project": "cisco-zone-firewall-segmentation",
+  "headline": "A 7 subnet office network held apart by a 12 line core ACL and a two zone firewall; the policy engine replays the report's 5 verification tests as 17 checks and reproduces 16, and the one miss is a conflict inside the report itself.",
+  "metrics": [
+    {
+      "label": "Verification tests the report marks passed",
+      "value": "5 of 5"
+    },
+    {
+      "label": "Checks reproduced by the engine",
+      "value": "16 of 17"
+    },
+    {
+      "label": "Checks a stateless round trip would pass",
+      "value": "4 of 17"
+    },
+    {
+      "label": "Department and service subnets",
+      "value": "7"
+    },
+    {
+      "label": "Core ACL lines (DEPT_CONTROL)",
+      "value": "12"
+    },
+    {
+      "label": "Firewall zones (ZBF)",
+      "value": "2"
+    },
+    {
+      "label": "DHCP pools",
+      "value": "7"
+    },
+    {
+      "label": "Wireless access points",
+      "value": "6"
+    },
+    {
+      "label": "Addressing findings from the audit",
+      "value": "6"
+    }
+  ],
+  "charts": []
+}

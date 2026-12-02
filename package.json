@@ -1,0 +1,13 @@
+{
+  "name": "cisco-zone-firewall-segmentation",
+  "version": "1.0.0",
+  "description": "Interactive network segmentation and firewall policy explorer for a Packet Tracer network design.",
+  "license": "MIT",
+  "author": "Ashutosh Pal Singh",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "summary": "node scripts/summary.js",
+    "serve": "python3 -m http.server 8000 --directory docs"
+  }
+}
