@@ -77,15 +77,15 @@
   }
 
   const ICONS = `
-  <symbol id="i-router" viewBox="-15 -15 30 30"><circle r="12" fill="#fff" stroke="currentColor" stroke-width="2.2"/><path d="M-6.5 0h13M0-6.5v13M4 -3l2.5 3-2.5 3M-4 -3l-2.5 3 2.5 3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-  <symbol id="i-firewall" viewBox="-18 -14 36 28"><rect x="-16" y="-12" width="32" height="24" rx="3" fill="currentColor"/><path d="M-16-4h32M-16 4h32M-6-12v8M6-4v8M-6 4v8" stroke="#fff" stroke-width="1.6"/></symbol>
-  <symbol id="i-dist" viewBox="-20 -11 40 22"><rect x="-18" y="-9" width="36" height="18" rx="3" fill="#fff" stroke="currentColor" stroke-width="2.2"/><path d="M-10-3h18l-3-2.5M10 3h-18l3 2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
-  <symbol id="i-switch" viewBox="-16 -9 32 18"><rect x="-14" y="-7" width="28" height="14" rx="2.5" fill="#fff" stroke="currentColor" stroke-width="2"/><path d="M-7-2.5h13l-2.5-2M7 2.5h-13l2.5 2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-router" viewBox="-15 -15 30 30"><circle r="12" style="fill:var(--surface)" stroke="currentColor" stroke-width="2.2"/><path d="M-6.5 0h13M0-6.5v13M4 -3l2.5 3-2.5 3M-4 -3l-2.5 3 2.5 3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-firewall" viewBox="-18 -14 36 28"><rect x="-16" y="-12" width="32" height="24" rx="3" fill="currentColor"/><path d="M-16-4h32M-16 4h32M-6-12v8M6-4v8M-6 4v8" style="stroke:var(--surface)" stroke-width="1.6"/></symbol>
+  <symbol id="i-dist" viewBox="-20 -11 40 22"><rect x="-18" y="-9" width="36" height="18" rx="3" style="fill:var(--surface)" stroke="currentColor" stroke-width="2.2"/><path d="M-10-3h18l-3-2.5M10 3h-18l3 2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-switch" viewBox="-16 -9 32 18"><rect x="-14" y="-7" width="28" height="14" rx="2.5" style="fill:var(--surface)" stroke="currentColor" stroke-width="2"/><path d="M-7-2.5h13l-2.5-2M7 2.5h-13l2.5 2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
   <symbol id="i-ap" viewBox="-13 -13 26 26"><circle cy="5" r="3.5" fill="currentColor"/><path d="M-6.5-1a9 9 0 0 1 13 0M-10.5-5.5a15 15 0 0 1 21 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-  <symbol id="i-pc" viewBox="-11 -11 22 22"><rect x="-9" y="-8" width="18" height="12.5" rx="1.5" fill="#fff" stroke="currentColor" stroke-width="1.8"/><path d="M-4.5 8h9M0 4.5V8" stroke="currentColor" stroke-width="1.8"/></symbol>
-  <symbol id="i-laptop" viewBox="-11 -9 22 18"><rect x="-7" y="-6" width="14" height="9" rx="1.2" fill="#fff" stroke="currentColor" stroke-width="1.7"/><path d="M-10 5.5h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="i-server" viewBox="-9 -13 18 26"><rect x="-7" y="-11" width="14" height="22" rx="2" fill="#fff" stroke="currentColor" stroke-width="1.8"/><path d="M-4-5h8M-4 0h8M-4 5h8" stroke="currentColor" stroke-width="1.5"/></symbol>
-  <symbol id="i-cloud" viewBox="-16 -12 32 24"><path d="M-10 8h19a6.5 6.5 0 0 0 .5-13 8.5 8.5 0 0 0-16-1.5A6.5 6.5 0 0 0-10 8z" fill="#fff" stroke="currentColor" stroke-width="1.9"/></symbol>`;
+  <symbol id="i-pc" viewBox="-11 -11 22 22"><rect x="-9" y="-8" width="18" height="12.5" rx="1.5" style="fill:var(--surface)" stroke="currentColor" stroke-width="1.8"/><path d="M-4.5 8h9M0 4.5V8" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-laptop" viewBox="-11 -9 22 18"><rect x="-7" y="-6" width="14" height="9" rx="1.2" style="fill:var(--surface)" stroke="currentColor" stroke-width="1.7"/><path d="M-10 5.5h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-server" viewBox="-9 -13 18 26"><rect x="-7" y="-11" width="14" height="22" rx="2" style="fill:var(--surface)" stroke="currentColor" stroke-width="1.8"/><path d="M-4-5h8M-4 0h8M-4 5h8" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-cloud" viewBox="-16 -12 32 24"><path d="M-10 8h19a6.5 6.5 0 0 0 .5-13 8.5 8.5 0 0 0-16-1.5A6.5 6.5 0 0 0-10 8z" style="fill:var(--surface)" stroke="currentColor" stroke-width="1.9"/></symbol>`;
   const SIZE = { router: 30, firewall: 36, dist: 40, switch: 30, ap: 24, pc: 22, laptop: 22, server: 22, cloud: 34 };
 
   const INFO = {
@@ -354,8 +354,8 @@
 
   // ---------- Tables ----------
   const atBody = $('#atable tbody');
-  atBody.innerHTML = Z.ZONES.map((z) => `<tr><th scope="row">${esc(z.name)}</th><td class="mono">${z.subnet}</td><td class="mono">${z.usable}</td><td class="mono">${z.gateway}<br><span>${z.router}</span></td><td>${z.pool ? `${z.pool.name}: from <span class="mono">${z.pool.start}</span>, max ${z.pool.max}` : '—'}</td><td class="mono">${z.pool ? z.pool.dns : '—'}</td><td>${z.ssid || '—'}</td><td>${esc(z.role)}</td></tr>`).join('')
-    + `<tr><th scope="row">ISP link</th><td class="mono">${Z.ISP.subnet}</td><td class="mono">R-CORE-FW ${Z.ISP.core} · R-ISP ${Z.ISP.isp}</td><td class="mono">default via ${Z.ISP.isp}</td><td>—</td><td>—</td><td>—</td><td>Internet simulation; public test IP ${Z.ISP.test}</td></tr>`;
+  atBody.innerHTML = Z.ZONES.map((z) => `<tr><th scope="row">${esc(z.name)}</th><td class="mono">${z.subnet}</td><td class="mono">${z.usable}</td><td class="mono">${z.gateway}<br><span>${z.router}</span></td><td>${z.pool ? `${z.pool.name}: from <span class="mono">${z.pool.start}</span>, max ${z.pool.max}` : 'n/a'}</td><td class="mono">${z.pool ? z.pool.dns : 'n/a'}</td><td>${z.ssid || 'n/a'}</td><td>${esc(z.role)}</td></tr>`).join('')
+    + `<tr><th scope="row">ISP link</th><td class="mono">${Z.ISP.subnet}</td><td class="mono">R-CORE-FW ${Z.ISP.core} · R-ISP ${Z.ISP.isp}</td><td class="mono">default via ${Z.ISP.isp}</td><td>…</td><td>…</td><td>…</td><td>Internet simulation; public test IP ${Z.ISP.test}</td></tr>`;
   $('#audit').innerHTML = Z.audit().map((f) => `<li>${esc(f.text)}</li>`).join('');
 
   const MEANING = {
@@ -397,6 +397,9 @@
   $('[data-stat="subnets"]').textContent = String(Z.ZONES.filter((z) => z.id !== 'infra').length);
   $('[data-stat="acl"]').textContent = String(Z.DEVICE_ACL.length);
   $('[data-stat="repro"]').textContent = `${rep.matched} of ${rep.total}`;
+
+  // Links into a folded Details block open it first, so the target is visible.
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); const t = a && document.getElementById(a.hash.slice(1)); const d = t && t.closest('details'); if (d) d.open = true; });
 
   renderMap();
   narrow.addEventListener('change', renderMap);

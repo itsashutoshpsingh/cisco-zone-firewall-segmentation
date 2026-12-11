@@ -13,22 +13,22 @@
   // ---------- Addressing plan (report sections 4, 5 and 6) ----------
   const DNS = '192.168.10.210';
   const ZONES = [
-    { id: 'design', name: 'Design', subnet: '192.168.10.0/26', usable: '192.168.10.1 – 192.168.10.62', gateway: '192.168.10.1', router: 'R-DESIGN', ssid: 'DESX-DESIGN',
+    { id: 'design', name: 'Design', subnet: '192.168.10.0/26', usable: '192.168.10.1 to 192.168.10.62', gateway: '192.168.10.1', router: 'R-DESIGN', ssid: 'DESX-DESIGN',
       pool: { name: 'DESIGN', start: '192.168.10.10', mask: '255.255.255.192', max: 54, dns: DNS }, role: 'Two PCs + AP today; /26 gives headroom' },
-    { id: 'pm', name: 'Project Mgmt', subnet: '192.168.10.64/26', usable: '192.168.10.65 – 192.168.10.126', gateway: '192.168.10.65', router: 'R-PM', ssid: 'DESX-PM',
+    { id: 'pm', name: 'Project Mgmt', subnet: '192.168.10.64/26', usable: '192.168.10.65 to 192.168.10.126', gateway: '192.168.10.65', router: 'R-PM', ssid: 'DESX-PM',
       pool: { name: 'PM', start: '192.168.10.74', mask: '255.255.255.192', max: 40, dns: DNS }, role: 'Similar scale to Design' },
-    { id: 'hr', name: 'HR', subnet: '192.168.10.128/27', usable: '192.168.10.129 – 192.168.10.158', gateway: '192.168.10.129', router: 'R-HR', ssid: 'DESX-HR',
+    { id: 'hr', name: 'HR', subnet: '192.168.10.128/27', usable: '192.168.10.129 to 192.168.10.158', gateway: '192.168.10.129', router: 'R-HR', ssid: 'DESX-HR',
       pool: { name: 'HR', start: '192.168.10.130', mask: '255.255.255.224', max: 25, dns: DNS }, role: 'Smaller user base; /27 is efficient' },
-    { id: 'fin', name: 'Finance', subnet: '192.168.10.160/27', usable: '192.168.10.161 – 192.168.10.190', gateway: '192.168.10.161', router: 'R-FIN', ssid: 'DESX-FIN',
+    { id: 'fin', name: 'Finance', subnet: '192.168.10.160/27', usable: '192.168.10.161 to 192.168.10.190', gateway: '192.168.10.161', router: 'R-FIN', ssid: 'DESX-FIN',
       pool: { name: 'FIN', start: '192.168.10.162', mask: '255.255.255.224', max: 30, dns: DNS }, role: 'Sensitive zone; own /27' },
-    { id: 'it', name: 'IT', subnet: '192.168.10.192/28', usable: '192.168.10.193 – 192.168.10.206', gateway: '192.168.10.193', router: 'R-IT', ssid: 'DESX-IT',
+    { id: 'it', name: 'IT', subnet: '192.168.10.192/28', usable: '192.168.10.193 to 192.168.10.206', gateway: '192.168.10.193', router: 'R-IT', ssid: 'DESX-IT',
       pool: { name: 'IT', start: '192.168.10.194', mask: '255.255.255.240', max: 10, dns: DNS }, role: 'Fewer endpoints; lab gear possible' },
-    { id: 'srv', name: 'Servers', subnet: '192.168.10.208/28', usable: '192.168.10.209 – 192.168.10.222', gateway: '192.168.10.209', router: 'R-SRV', ssid: null,
+    { id: 'srv', name: 'Servers', subnet: '192.168.10.208/28', usable: '192.168.10.209 to 192.168.10.222', gateway: '192.168.10.209', router: 'R-SRV', ssid: null,
       pool: { name: 'SRV', start: '192.168.10.211', mask: '255.255.255.240', max: 10, dns: DNS }, role: 'Server room isolation: SRV-DHCP, SRV-WEB, SRV-MAIL' },
-    { id: 'conf', name: 'Conference', subnet: '192.168.10.224/29', usable: '192.168.10.225 – 192.168.10.230', gateway: '192.168.10.225', router: 'R-CONF', ssid: 'DESX-CONF',
+    { id: 'conf', name: 'Conference', subnet: '192.168.10.224/29', usable: '192.168.10.225 to 192.168.10.230', gateway: '192.168.10.225', router: 'R-CONF', ssid: 'DESX-CONF',
       // The report prints the CONF pool DNS as 192.168.10.21; kept as printed.
       pool: { name: 'CONF', start: '192.168.10.226', mask: '255.255.255.248', max: 6, dns: '192.168.10.21' }, role: '4 laptops + 1 wired PC + spare; reachable by every department' },
-    { id: 'infra', name: 'Infra / core links', subnet: '192.168.10.240/28', usable: '192.168.10.241 – 192.168.10.254', gateway: '192.168.10.241', router: 'R-CORE-FW', ssid: null,
+    { id: 'infra', name: 'Infra / core links', subnet: '192.168.10.240/28', usable: '192.168.10.241 to 192.168.10.254', gateway: '192.168.10.241', router: 'R-CORE-FW', ssid: null,
       pool: null, role: 'Core and routed uplinks, OSPF next hops (shared segment on DIST-SW)' },
   ];
   const ISP = { subnet: '8.10.1.0/24', core: '8.10.1.10', isp: '8.10.1.2', test: '8.8.8.8' };
