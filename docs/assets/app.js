@@ -354,8 +354,8 @@
 
   // ---------- Tables ----------
   const atBody = $('#atable tbody');
-  atBody.innerHTML = Z.ZONES.map((z) => `<tr><th scope="row">${esc(z.name)}</th><td class="mono">${z.subnet}</td><td class="mono">${z.usable}</td><td class="mono">${z.gateway}<br><span>${z.router}</span></td><td>${z.pool ? `${z.pool.name}: from <span class="mono">${z.pool.start}</span>, max ${z.pool.max}` : '—'}</td><td class="mono">${z.pool ? z.pool.dns : '—'}</td><td>${z.ssid || '—'}</td><td>${esc(z.role)}</td></tr>`).join('')
-    + `<tr><th scope="row">ISP link</th><td class="mono">${Z.ISP.subnet}</td><td class="mono">R-CORE-FW ${Z.ISP.core} · R-ISP ${Z.ISP.isp}</td><td class="mono">default via ${Z.ISP.isp}</td><td>—</td><td>—</td><td>—</td><td>Internet simulation; public test IP ${Z.ISP.test}</td></tr>`;
+  atBody.innerHTML = Z.ZONES.map((z) => `<tr><th scope="row">${esc(z.name)}</th><td class="mono">${z.subnet}</td><td class="mono">${z.usable}</td><td class="mono">${z.gateway}<br><span>${z.router}</span></td><td>${z.pool ? `${z.pool.name}: from <span class="mono">${z.pool.start}</span>, max ${z.pool.max}` : 'n/a'}</td><td class="mono">${z.pool ? z.pool.dns : 'n/a'}</td><td>${z.ssid || 'n/a'}</td><td>${esc(z.role)}</td></tr>`).join('')
+    + `<tr><th scope="row">ISP link</th><td class="mono">${Z.ISP.subnet}</td><td class="mono">R-CORE-FW ${Z.ISP.core} · R-ISP ${Z.ISP.isp}</td><td class="mono">default via ${Z.ISP.isp}</td><td>…</td><td>…</td><td>…</td><td>Internet simulation; public test IP ${Z.ISP.test}</td></tr>`;
   $('#audit').innerHTML = Z.audit().map((f) => `<li>${esc(f.text)}</li>`).join('');
 
   const MEANING = {

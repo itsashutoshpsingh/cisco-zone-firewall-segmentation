@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Network Segmentation with a Cisco Zone-Based Firewall</title>
 <meta name="description" content="Follow a packet through a subnet-segmented office network: an interactive map, a policy simulator that evaluates the real ACL and zone-based firewall rules, and a 2026 hardening review with sources.">
+<link rel="canonical" href="https://itsashutoshpsingh.github.io/portfolio/live/cisco-zone-firewall-segmentation/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Network Segmentation with a Cisco Zone-Based Firewall">
+<meta property="og:description" content="Follow a packet through a subnet-segmented office network: an interactive map, a policy simulator that evaluates the real ACL and zone-based firewall rules, and a 2026 hardening review with sources.">
+<meta property="og:url" content="https://itsashutoshpsingh.github.io/portfolio/live/cisco-zone-firewall-segmentation/">
+<meta property="og:image" content="https://itsashutoshpsingh.github.io/portfolio/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Ashutosh Pal Singh">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231E56D6'/%3E%3Cpath d='M6 10h20M6 16h20M6 22h20M12 10v6M20 16v6' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/carlito-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -14,7 +21,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="#main" aria-label="Network Segmentation with a Cisco Zone-Based Firewall, back to top"><span class="brand-mark" aria-hidden="true"></span>Cisco firewall segmentation</a>
+    <a class="brand" href="#main" aria-label="Cisco firewall segmentation, back to top"><span class="brand-mark" aria-hidden="true"></span>Cisco firewall segmentation</a>
     <nav aria-label="Sections">
       <ul>
         <li><a href="#explorer">Simulator</a></li>
@@ -30,7 +37,7 @@
 
 <main id="main">
   <section class="intro wrap" aria-labelledby="title">
-    <p class="eyebrow">Cisco Packet Tracer · DesX Zolutions</p>
+    <p class="eyebrow">Cisco Packet Tracer · DesX Zolutions (fictional client)</p>
     <h1 id="title">Follow a packet through the core firewall</h1>
     <p class="lede">An office network split into subnets, with no VLANs. One core router, R-CORE-FW, decides what crosses between departments with an extended ACL, and what leaves for the internet with a zone-based firewall. Pick a source, a destination and a service. The engine runs the rules from the report and shows the line that decided.</p>
     <dl class="stats" id="stats">
@@ -206,7 +213,7 @@
     <div class="cmp">
       <h4>Management plane</h4>
       <div class="cmp-grid">
-        <div><p class="cmp-tag">Original (report sections 7 and Task 3)</p><pre><code>aaa new-model
+        <div><p class="cmp-tag">Original (report sections 7 and Task 3)</p><pre tabindex="0"><code>aaa new-model
 username admin privilege 15 secret &lt;1 character&gt;
 username netadmin secret &lt;shared pattern&gt;
 enable secret &lt;shared pattern&gt;
@@ -216,7 +223,7 @@ line con 0
  password &lt;shared pattern&gt;
 line vty 0 4
  transport input ssh</code></pre></div>
-        <div><p class="cmp-tag hard">Hardened</p><pre><code>aaa new-model
+        <div><p class="cmp-tag hard">Hardened</p><pre tabindex="0"><code>aaa new-model
 tacacs server TACACS-1
  address ipv4 &lt;tacacs-server&gt;
  key &lt;from-secret-store&gt;
@@ -246,7 +253,7 @@ no ip http secure-server</code></pre></div>
     <div class="cmp">
       <h4>Segmentation</h4>
       <div class="cmp-grid">
-        <div><p class="cmp-tag">Original (show access-lists on R-CORE-FW)</p><pre><code>ip access-list extended DEPT_CONTROL
+        <div><p class="cmp-tag">Original (show access-lists on R-CORE-FW)</p><pre tabindex="0"><code>ip access-list extended DEPT_CONTROL
  10 permit ip any 8.10.1.0 0.0.0.255
  20 permit ip 192.168.10.0 0.0.0.63 192.168.10.64 0.0.0.63
  30 permit ip 192.168.10.64 0.0.0.63 192.168.10.0 0.0.0.63
@@ -262,7 +269,7 @@ no ip http secure-server</code></pre></div>
 interface GigabitEthernet0/0/1
  ip access-group DEPT_CONTROL in
 ! ZBF: one INSIDE zone, one OUTSIDE zone</code></pre></div>
-        <div><p class="cmp-tag hard">Hardened: a stateful zone per department</p><pre><code>! each department router gets its own routed
+        <div><p class="cmp-tag hard">Hardened: a stateful zone per department</p><pre tabindex="0"><code>! each department router gets its own routed
 ! link to the core, so each can be its own zone
 zone security DESIGN
 zone security PM
@@ -294,10 +301,10 @@ interface &lt;routed-link-to-R-FIN&gt;
     <div class="cmp">
       <h4>Switches and logging</h4>
       <div class="cmp-grid">
-        <div><p class="cmp-tag">Original</p><pre><code>! Not described in the report:
+        <div><p class="cmp-tag">Original</p><pre tabindex="0"><code>! Not described in the report:
 ! no Smart Install state, no SNMP settings,
 ! no syslog, NTP, flow export or config archive.</code></pre></div>
-        <div><p class="cmp-tag hard">Hardened</p><pre><code>! every 2960 and the 3560
+        <div><p class="cmp-tag hard">Hardened</p><pre tabindex="0"><code>! every 2960 and the 3560
 no vstack
 ! remove any SNMP v1/v2c communities, then:
 snmp-server group NETOPS v3 priv
